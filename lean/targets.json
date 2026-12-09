@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-003359-DA54-AbiadFlaggGhasemiNezhadZeijlemakerGridPowerZeroForcing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $b,k,\\ell$ be integers with $b\\ge 1$, $k\\ge 1$ and $\\ell\\ge k+1$. Is the ordinary zero forcing number $Z((P_b\\mathbin{\\square}P_\\ell)^k)$ equal to $bk$ for every such triple?",
+          "title": "Abiad–Flagg–Ghasemi Nezhad–Zeijlemaker Conjecture 12 on Zero Forcing in Grid Powers",
+          "value": "Tests when the upper bound from coloring the first k columns is sharp. At power one the two side lengths already affect the minimum, exposing the failure of the unrestricted equality."
+        },
+        "zh": {
+          "statement": "设整数 $b,k,\\ell$ 满足 $b\\ge 1$、$k\\ge 1$、$\\ell\\ge k+1$。对于每个这样的三元组，网格图第 $k$ 次幂的普通零迫数 $Z((P_b\\mathbin{\\square}P_\\ell)^k)$ 是否都等于 $bk$？",
+          "title": "Abiad、Flagg、Ghasemi Nezhad 与 Zeijlemaker 的网格图幂零迫数猜想（猜想 12）",
+          "value": "检验将最初 $k$ 列染黑所得的上界何时取等。一次幂的零迫数已受两条边长共同影响，因此原范围内的等式有反例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aida Abiad",
+          "Mary Flagg",
+          "Sina Ghasemi Nezhad",
+          "Sjanne Zeijlemaker"
+        ],
+        "locator": "§3, Conjecture 12, p. 7 (arXiv v1)",
+        "path": "README.md",
+        "prior_credit": "Abiad, Flagg, Ghasemi Nezhad and Zeijlemaker state the conjecture. Their preceding paragraph cites the AIM Minimum Rank – Special Graphs Work Group for the classical k=1 grid formula. It gives Z(P₃ □ P₂)=2 at (b,k,ℓ)=(3,1,2), while the conjecture gives 3. The pinned TrureTuring dossier proves the refutation by an explicit forcing sequence and its linked Lean theorem certifies it.",
+        "revision": "8135740e35a0a8573bf51f457c97840678a2ff67",
+        "sha256": "0cf192f110f491ab210b4a05f6b7a57b86d0909ff062cea46005730c3a740721"
+      },
+      "state": "preparing",
+      "target_digest": "5066333636925adf181217bb885e760cb66c7b581f0a22ffeaa9f97af9402620"
+    }
+  }
 }
