@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $b,k,\\ell$ be integers with $b\\ge 1$, $k\\ge 1$ and $\\ell\\ge k+1$.",
+      "id": "admissible-parameters",
+      "lean_fragment": "∀ b k ell : ℕ, 1 ≤ b → 1 ≤ k → k + 1 ≤ ell →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$P_n$ is the path on $n$ vertices and $\\square$ is the Cartesian product. The $k$-th power of a graph joins two distinct vertices when their distance in the original graph is at most $k$.",
+      "id": "cartesian-grid-power",
+      "lean_fragment": "Adj u v := u ≠ v ∧ G.edist u v ≤ (k : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In ordinary zero forcing a black vertex can color its unique white neighbor black. $Z(G)$ is the minimum number of initially black vertices needed to color every vertex of $G$ black.",
+      "id": "ordinary-zero-forcing",
+      "lean_fragment": "Black G S u → G.Adj u w →\n      (∀ x : V, G.Adj u x → x ≠ w → Black G S x) → Black G S w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the ordinary zero forcing number $Z((P_b\\mathbin{\\square}P_\\ell)^k)$ equal to $bk$ for every such triple?",
+      "id": "universal-equality",
+      "lean_fragment": "GridPowerConjecture.zeroForcingNumber (GridPowerConjecture.power (pathGraph b □ pathGraph ell) k) =\n      b * k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8135740e35a0a8573bf51f457c97840678a2ff67",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture as printed fails on the 3-by-2 grid at power one. Coloring the two vertices in its first row suffices to force the other four.",
+      "credit": "Aida Abiad, Mary Flagg, Sina Ghasemi Nezhad and Sjanne Zeijlemaker posed Conjecture 12 in arXiv:2610.03892v1 (2 October 2026). The preceding paragraph attributes the classical k=1 formula to the AIM Minimum Rank Special Graphs Work Group [4], and that formula gives 2 at (b,k,ell)=(3,1,2). TrureTuring formalizes the refutation using the four explicit forces.",
+      "motivation": "Proposition 11 obtains an upper bound of bk by initially coloring the first k columns. Conjecture 12 asks whether this upper bound is always attained.",
+      "statement": "Let $b,k,\\ell$ be integers with $b\\ge 1$, $k\\ge 1$ and $\\ell\\ge k+1$. Is the ordinary zero forcing number $Z((P_b\\mathbin{\\square}P_\\ell)^k)$ equal to $bk$ for every such triple?",
+      "title": "Abiad–Flagg–Ghasemi Nezhad–Zeijlemaker Conjecture 12 on Zero Forcing in Grid Powers"
+    },
+    "zh": {
+      "contribution": "按印行条件，三行两列网格的一次幂给出反例。初始只染黑第一行两个点即可依次迫染其余四点。",
+      "credit": "Aida Abiad、Mary Flagg、Sina Ghasemi Nezhad 与 Sjanne Zeijlemaker 在 2026 年 10 月 2 日的 arXiv:2610.03892v1 提出猜想 12。前一段将一次幂的经典公式归于文献 [4] 的 AIM Minimum Rank Special Graphs Work Group，由公式可知反例的零迫数等于 2。TrureTuring 用四次显式迫染给出了形式化否证。",
+      "motivation": "命题 11 将前 k 列染黑得到上界 bk。猜想 12 断言该上界在给定范围内总能取等。",
+      "statement": "设整数 $b,k,\\ell$ 满足 $b\\ge 1$、$k\\ge 1$、$\\ell\\ge k+1$。对于每个这样的三元组，网格图第 $k$ 次幂的普通零迫数 $Z((P_b\\mathbin{\\square}P_\\ell)^k)$ 是否都等于 $bk$？",
+      "title": "Abiad、Flagg、Ghasemi Nezhad 与 Zeijlemaker 的网格图幂零迫数猜想（猜想 12）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-003359-DA54-AbiadFlaggGhasemiNezhadZeijlemakerGridPowerZeroForcing",
+  "review_scope": {
+    "boundary_cases": "The bounds include b = 1 and ell = k+1. They permit the counterexample (3,1,2) with no ordering assumption between b and ell.",
+    "correspondence": {
+      "conclusion": "The ordinary zero forcing number of the k-th power of P_b □ P_ell equals b*k.",
+      "correspondence": "The lower bounds identify the integer domain with the constrained natural domain. The grid, distance power and forcing minimum match the definitions, and the Lean conclusion is the printed equality.",
+      "definitions": "P_n is the path on n vertices. The Cartesian grid power preserves the vertex set and joins distinct vertices within distance k. Z is ordinary zero forcing with the unique-white-neighbor rule.",
+      "hypotheses": "For all b,k,ell with b ≥ 1, k ≥ 1 and ell ≥ k+1.",
+      "reviewer": "site-review-nSOeX_lyVJK4Kh4t34xs5lhuGOZuqGAFpKZXlqEKp4c",
+      "scope": "The full printed Conjecture 12. The witness uses b > ell, which the original bounds permit.",
+      "source_statement": "Aida Abiad, Mary Flagg, Sina Ghasemi Nezhad and Sjanne Zeijlemaker, The Zero Forcing Number of Graph Powers, arXiv:2610.03892v1, §3 Conjecture 12, printed p. 7. https://arxiv.org/html/2610.03892v1#Thmdefinition12"
+    },
+    "dependencies": "arXiv v1 §2 and §3 (Proposition 11 and Conjecture 12). The Lean target uses Mathlib paths, the Cartesian product, extended graph distance and natural-number infimum.",
+    "domains": "The three natural-number parameters satisfy the original lower bounds. Grid vertices are pairs in Fin b × Fin ell.",
+    "nonvacuity": "Each grid has Fin b × Fin ell as its vertex type. The whole vertex set supplies an attainable initial set, so the infimum is a minimum.",
+    "preparer": "site-publication-8135740e35a0a8573bf51f457c97840678a2ff67",
+    "reviewer": "site-review-nSOeX_lyVJK4Kh4t34xs5lhuGOZuqGAFpKZXlqEKp4c",
+    "source_sha256": "0cf192f110f491ab210b4a05f6b7a57b86d0909ff062cea46005730c3a740721",
+    "target_digest": "5066333636925adf181217bb885e760cb66c7b581f0a22ffeaa9f97af9402620"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aida Abiad",
+      "Mary Flagg",
+      "Sina Ghasemi Nezhad",
+      "Sjanne Zeijlemaker"
+    ],
+    "locator": "§3, Conjecture 12, p. 7 (arXiv v1)",
+    "path": "README.md",
+    "prior_credit": "Abiad, Flagg, Ghasemi Nezhad and Zeijlemaker state the conjecture. Their preceding paragraph cites the AIM Minimum Rank – Special Graphs Work Group for the classical k=1 grid formula. It gives Z(P₃ □ P₂)=2 at (b,k,ℓ)=(3,1,2), while the conjecture gives 3. The pinned TrureTuring dossier proves the refutation by an explicit forcing sequence and its linked Lean theorem certifies it.",
+    "revision": "8135740e35a0a8573bf51f457c97840678a2ff67",
+    "sha256": "0cf192f110f491ab210b4a05f6b7a57b86d0909ff062cea46005730c3a740721"
+  },
+  "source_digest": "0cf192f110f491ab210b4a05f6b7a57b86d0909ff062cea46005730c3a740721",
+  "sources": {
+    "README.md": {
+      "sha256": "0cf192f110f491ab210b4a05f6b7a57b86d0909ff062cea46005730c3a740721"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\n/-- In the distance power, distinct vertices are adjacent when their distance is at most k. -/\nnoncomputable def GridPowerConjecture.power {V : Type*} (G : SimpleGraph V) (k : ℕ) :\n    SimpleGraph V where\n  Adj u v := u ≠ v ∧ G.edist u v ≤ (k : ℕ∞)\n  symm.symm _ _ h := ⟨h.1.symm, by simpa only [G.edist_comm] using h.2⟩\n  loopless.irrefl _ h := h.1 rfl\n\n/-- The least closure of S under ordinary zero forcing. -/\ninductive GridPowerConjecture.Black {V : Type*} (G : SimpleGraph V) (S : Set V) : V → Prop\n  | ofMem {v : V} : v ∈ S → Black G S v\n  | force {u w : V} : Black G S u → G.Adj u w →\n      (∀ x : V, G.Adj u x → x ≠ w → Black G S x) → Black G S w\n\n/-- The minimum size of an initial set whose forcing closure includes every vertex. -/\nnoncomputable def GridPowerConjecture.zeroForcingNumber {V : Type*} (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ S : Finset V, S.card = n ∧ ∀ v : V, GridPowerConjecture.Black G (S : Set V) v}\n\ndef wishpool_target_prop : Prop :=\n  ∀ b k ell : ℕ, 1 ≤ b → 1 ≤ k → k + 1 ≤ ell →\n    GridPowerConjecture.zeroForcingNumber (GridPowerConjecture.power (pathGraph b □ pathGraph ell) k) =\n      b * k\n",
+    "state": "preparing",
+    "target_digest": "5066333636925adf181217bb885e760cb66c7b581f0a22ffeaa9f97af9402620"
+  },
+  "target_id": "proposition"
+}

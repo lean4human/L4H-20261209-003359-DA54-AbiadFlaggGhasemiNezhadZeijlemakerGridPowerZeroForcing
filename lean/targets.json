@@ -24,6 +24,30 @@
           "value": "检验将最初 $k$ 列染黑所得的上界何时取等。一次幂的零迫数已受两条边长共同影响，因此原范围内的等式有反例。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds include b = 1 and ell = k+1. They permit the counterexample (3,1,2) with no ordering assumption between b and ell.",
+        "correspondence": {
+          "conclusion": "The ordinary zero forcing number of the k-th power of P_b □ P_ell equals b*k.",
+          "correspondence": "The lower bounds identify the integer domain with the constrained natural domain. The grid, distance power and forcing minimum match the definitions, and the Lean conclusion is the printed equality.",
+          "definitions": "P_n is the path on n vertices. The Cartesian grid power preserves the vertex set and joins distinct vertices within distance k. Z is ordinary zero forcing with the unique-white-neighbor rule.",
+          "hypotheses": "For all b,k,ell with b ≥ 1, k ≥ 1 and ell ≥ k+1.",
+          "reviewer": "site-review-nSOeX_lyVJK4Kh4t34xs5lhuGOZuqGAFpKZXlqEKp4c",
+          "scope": "The full printed Conjecture 12. The witness uses b > ell, which the original bounds permit.",
+          "source_statement": "Aida Abiad, Mary Flagg, Sina Ghasemi Nezhad and Sjanne Zeijlemaker, The Zero Forcing Number of Graph Powers, arXiv:2610.03892v1, §3 Conjecture 12, printed p. 7. https://arxiv.org/html/2610.03892v1#Thmdefinition12"
+        },
+        "dependencies": "arXiv v1 §2 and §3 (Proposition 11 and Conjecture 12). The Lean target uses Mathlib paths, the Cartesian product, extended graph distance and natural-number infimum.",
+        "domains": "The three natural-number parameters satisfy the original lower bounds. Grid vertices are pairs in Fin b × Fin ell.",
+        "evidence": {
+          "audit_sha256": "7db039bd2dcda661e2ac35c5984a5d63dd1c00edfb48a4f352be7bd02157f364",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ad4ecc5bd750510759633b215e1d4c4824a1f513537e90e0875a1a9586b9ef6"
+        },
+        "nonvacuity": "Each grid has Fin b × Fin ell as its vertex type. The whole vertex set supplies an attainable initial set, so the infimum is a minimum.",
+        "preparer": "site-publication-8135740e35a0a8573bf51f457c97840678a2ff67",
+        "reviewer": "site-review-nSOeX_lyVJK4Kh4t34xs5lhuGOZuqGAFpKZXlqEKp4c",
+        "source_sha256": "0cf192f110f491ab210b4a05f6b7a57b86d0909ff062cea46005730c3a740721",
+        "target_digest": "5066333636925adf181217bb885e760cb66c7b581f0a22ffeaa9f97af9402620"
+      },
       "source": {
         "authors": [
           "Aida Abiad",
@@ -37,7 +61,7 @@
         "revision": "8135740e35a0a8573bf51f457c97840678a2ff67",
         "sha256": "0cf192f110f491ab210b4a05f6b7a57b86d0909ff062cea46005730c3a740721"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5066333636925adf181217bb885e760cb66c7b581f0a22ffeaa9f97af9402620"
     }
   }
