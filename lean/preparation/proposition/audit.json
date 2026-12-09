@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Includes b = 1, k = 1 and ell = k + 1. The printed domain includes b > ell.",
+      "clause": "admissible-parameters",
+      "conclusion": "The same universal domain for the grid-power equality.",
+      "definitions": "All eligible integers are natural numbers.",
+      "dependencies": "arXiv v1 §2 and §3 (Proposition 11 and Conjecture 12). The Lean target uses Mathlib paths, the Cartesian product, extended graph distance and natural-number infimum.",
+      "hypotheses": "The three lower bounds are explicit Lean hypotheses.",
+      "nonvacuity": "Each grid has Fin b × Fin ell as its vertex type. The whole vertex set supplies an attainable initial set, so the infimum is a minimum.",
+      "quantifiers": "Every triple satisfying the three displayed inequalities.",
+      "scope_and_credit": "The scope is the entirety of Conjecture 12 as printed in arXiv:2610.03892v1. The four preprint authors posed it and cite the AIM Minimum Rank Special Graphs Work Group for the adjacent k=1 identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the power is the original simple graph. A path factor can have one vertex.",
+      "clause": "cartesian-grid-power",
+      "conclusion": "The power has the original vertex set and exactly the specified edges.",
+      "definitions": "The application uses pathGraph b □ pathGraph ell, and its power uses extended graph distance.",
+      "dependencies": "arXiv v1 §2 and §3 (Proposition 11 and Conjecture 12). The Lean target uses Mathlib paths, the Cartesian product, extended graph distance and natural-number infimum.",
+      "hypotheses": "The vertex pair must be distinct and the base-graph distance must be at most k.",
+      "nonvacuity": "Each grid has Fin b × Fin ell as its vertex type. The whole vertex set supplies an attainable initial set, so the infimum is a minimum.",
+      "quantifiers": "Every vertex pair of each admissible grid.",
+      "scope_and_credit": "The scope is the entirety of Conjecture 12 as printed in arXiv:2610.03892v1. The four preprint authors posed it and cite the AIM Minimum Rank Special Graphs Work Group for the adjacent k=1 identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the target is already black the derivation adds nothing. Because black persists, antecedent derivations can be combined and each repeated force skipped.",
+      "clause": "ordinary-zero-forcing",
+      "conclusion": "The infimum over attainable counts gives the ordinary zero forcing number of each finite grid power.",
+      "definitions": "Black is the inductive closure of the initial set under the unique-white-neighbor rule. The infimum ranges over finite sets whose closure covers the graph.",
+      "dependencies": "arXiv v1 §2 and §3 (Proposition 11 and Conjecture 12). The Lean target uses Mathlib paths, the Cartesian product, extended graph distance and natural-number infimum.",
+      "hypotheses": "A force adding a new vertex has a black source and every other neighbor already black.",
+      "nonvacuity": "Each grid has Fin b × Fin ell as its vertex type. The whole vertex set supplies an attainable initial set, so the infimum is a minimum.",
+      "quantifiers": "The closure is defined for every initial finite set and vertex.",
+      "scope_and_credit": "The scope is the entirety of Conjecture 12 as printed in arXiv:2610.03892v1. The four preprint authors posed it and cite the AIM Minimum Rank Special Graphs Work Group for the adjacent k=1 identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (b,k,ell)=(3,1,2) two vertices force all six, giving a minimum at most two while b*k=3.",
+      "clause": "universal-equality",
+      "conclusion": "The target is the asserted equality, so a single admissible counterexample proves its negation.",
+      "definitions": "The equality uses the ordinary zero forcing minimum of the indicated Cartesian grid power.",
+      "dependencies": "arXiv v1 §2 and §3 (Proposition 11 and Conjecture 12). The Lean target uses Mathlib paths, the Cartesian product, extended graph distance and natural-number infimum.",
+      "hypotheses": "The three printed inequalities are the domain of the implication.",
+      "nonvacuity": "Each grid has Fin b × Fin ell as its vertex type. The whole vertex set supplies an attainable initial set, so the infimum is a minimum.",
+      "quantifiers": "Every admissible triple in the printed conjecture.",
+      "scope_and_credit": "The scope is the entirety of Conjecture 12 as printed in arXiv:2610.03892v1. The four preprint authors posed it and cite the AIM Minimum Rank Special Graphs Work Group for the adjacent k=1 identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ad4ecc5bd750510759633b215e1d4c4824a1f513537e90e0875a1a9586b9ef6",
+  "repository": "lean4human/L4H-20261209-003359-DA54-AbiadFlaggGhasemiNezhadZeijlemakerGridPowerZeroForcing",
+  "reviewer_operation": "site-review-nSOeX_lyVJK4Kh4t34xs5lhuGOZuqGAFpKZXlqEKp4c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The decoded bilingual publication matches the versioned arXiv HTML and PDF, the frozen manuscript and the formal target. Section 2 fixes ordinary zero forcing, path graphs, Cartesian products and powers. The target preserves every hypothesis of §3 Conjecture 12 and its equality. The preceding paragraph gives Z(P_b □ P_ell) = min(b,ell) at k=1, which implies Z=2 for (3,1,2). The published computation claim also includes this triple. The separate fixed Lean declaration refutes the complete printed statement. https://arxiv.org/html/2610.03892v1#Thmdefinition12",
+  "source_digest": "0cf192f110f491ab210b4a05f6b7a57b86d0909ff062cea46005730c3a740721",
+  "target_id": "proposition"
+}
